@@ -1,0 +1,97 @@
+<img src="assets/logo.png" width="112" height="112" alt="Waxwing logo">
+
+# Waxwing
+
+Check the depth and weighted resolver cost of an expanded GraphQL field plan. This Blyx workflow framework is part of the graphql, rpc and http collection.
+
+A flat query can cost more than a deep one when list fields fan out. Evaluate expanded cost and depth independently. [GraphQL, demand control](https://graphql.org/learn/security/)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-waxwing.git
+cd blyx-waxwing
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-waxwing) · [Package page](https://www.blyx-lang.space/packages/waxwing) · [Handbook](https://doc.blyx-lang.space/guide/waxwing)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-waxwing.git vendor/waxwing
+```
+
+```blyx
+use vendor::waxwing::waxwing;
+
+fn main() {
+    let depths = [1, 2, 2];
+    let units = [1, 3, 2];
+    let visits = [1, 4, 2];
+    let max_depth = 3.0;
+    let budget = 15.0;
+    let result = waxwing_budget(depths, units, visits, max_depth, budget);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+0
+2
+17
+1
+```
+
+## API
+
+`waxwing_budget(depths, units, visits, max_depth, budget)`
+
+Returns [admitted, maximum depth, total work, costliest field index]. Supply resolved aliases, fragments and list visit estimates from your parser. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| depths | Vector of values, each a nonnegative exact integer |
+| units | Vector of values, each a nonnegative exact integer |
+| visits | Vector of values, each a nonnegative exact integer |
+| max_depth | A positive exact integer |
+| budget | A nonnegative exact integer |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "1,2,2" "1,3,2" "1,4,2" 3 15
+```
+
+## Libraries
+
+- [QueryDepth](https://github.com/Rahulchaube1/blyx-querydepth/tree/v0.1.0) — Validate a preorder field-depth trace from an expanded query plan.
+- [FieldCost](https://github.com/Rahulchaube1/blyx-fieldcost/tree/v0.1.0) — Estimate expanded resolver work using per-field costs and visit counts.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-waxwing/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
