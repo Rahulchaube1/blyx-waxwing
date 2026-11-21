@@ -1,0 +1,57 @@
+{
+  "name": "blyx-waxwing",
+  "displayName": "Blyx Waxwing",
+  "description": "Check the depth and weighted resolver cost of an expanded GraphQL field plan.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "waxwing",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/waxwing",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-waxwing.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-waxwing/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "waxwing.start",
+        "title": "Get started with Waxwing",
+        "description": "Check the depth and weighted resolver cost of an expanded GraphQL field plan.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Waxwing example",
+            "description": "Create an empty .blyx file, insert blyx-waxwing-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/waxwing)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
