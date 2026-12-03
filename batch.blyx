@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use waxwing;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn waxwing_batch_header() -> str { "depths\tunits\tvisits\tmax_depth\tbudget" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn waxwing_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_depths = text_trim(args_at(fields, 0));
+    let depths = batch_numbers(raw_depths);
+    if len(depths) == 0 && raw_depths != "[]" { return [1]; }
+    let raw_units = text_trim(args_at(fields, 1));
+    let units = batch_numbers(raw_units);
+    if len(units) == 0 && raw_units != "[]" { return [2]; }
+    let raw_visits = text_trim(args_at(fields, 2));
+    let visits = batch_numbers(raw_visits);
+    if len(visits) == 0 && raw_visits != "[]" { return [3]; }
+    let raw_max_depth = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_max_depth) { return [4]; }
+    let max_depth = text_number(raw_max_depth);
+    let raw_budget = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_budget) { return [5]; }
+    let budget = text_number(raw_budget);
+    let result = waxwing_budget(depths, units, visits, max_depth, budget);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

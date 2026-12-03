@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(waxwing_batch_header());
+    println!(waxwing_batch_record("1,2,2\t1,3,2\t1,4,2\t3.0\t15.0"));
+    println!(waxwing_batch_record("1,2\t2,3\t1,2\t2.0\t8.0"));
+}
